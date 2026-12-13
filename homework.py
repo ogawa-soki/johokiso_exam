@@ -29,7 +29,7 @@ def find_pivotrow(matrix ,i):
     maxval=abs(matrix[i][i])
     for r in range(i ,len(matrix)):
         if(maxval**2<matrix[r][i]**2):
-            maxval=matrix[r][i]
+            maxval=abs(matrix[r][i])
             pivotrow=r
     return pivotrow
 #pivot行を入れ替える
@@ -53,8 +53,7 @@ for i in range(gen):
     for j in range(gen):
         if(i!=j):
             matrix[j]=[matrix[j][k]-matrix[i][k]*matrix[j][i] for k in range(len(matrix[j]))]
-        if(i==j):
-            continue
+
 #逆行列を表示
 print("逆行列:")
 for i in range(gen):
